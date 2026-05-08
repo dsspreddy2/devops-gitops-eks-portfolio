@@ -1,0 +1,27 @@
+replicaCount: 2
+
+image:
+  repository: REPLACE_WITH_ACCOUNT_ID.dkr.ecr.eu-central-1.amazonaws.com/go-web-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+containerPort: 8080
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: nginx
+  host: go-web-app.example.com
+  path: /
+  pathType: Prefix
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
